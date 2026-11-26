@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andy Lee — Embedded Engineer</title>
+<meta name="description" content="Kyung Jun (Andy) Lee — Senior embedded firmware and software engineer with 23+ years in IoT security, payment terminals (EMV, PCI-PTS, NFC) and automatic fare collection. Based in Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, senior engineer — a component datasheet, not a sales pitch
+   IDEA: the page reads like a datasheet for one part: "AL-2000", 23 years in service
+   PICTURE: an MCU die on a board, traces running out to the four domains he shipped
+   COLOUR and TYPE: ice ground, ink, one hot pink signal; Space Grotesk + Inter
+   LAYOUT: hero with board picture, then datasheet sections with a sticky section row */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--mute:light-dark(#3d5a66,#9dbcc8);
+--panel:light-dark(#ffffff,#0b3040);--line:light-dark(#b6d9e4,#1d4a5c);--hot:#ff2e7e;
+--board:light-dark(#06222e,#0f3a4d);--trace:light-dark(#4fb3d1,#5cc4e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+p{margin:0 0 14px;max-width:68ch}
+.mute{color:var(--mute)}
+
+/* nav */
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav .mark{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;text-decoration:none;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{text-decoration:none;padding:12px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:19px;margin:14px 0 18px;max-width:40ch}
+.facts{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--hot);transform:translateY(-1px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.fig{position:relative;aspect-ratio:1.15/1;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pulse{stroke-dasharray:14 220;animation:run 3.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-234}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dasharray:none;opacity:.0}}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px max(2vw,12px);border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tl .yr{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;white-space:nowrap}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.proj h3{margin-bottom:4px}
+.proj .meta{font-size:14px;color:var(--mute);margin-bottom:12px}
+.proj ul{margin:0;padding-left:18px;font-size:15px}
+.proj li{margin-bottom:4px}
+.proj details{margin-top:12px;font-size:15px}
+.proj summary{cursor:pointer;font-weight:600;min-height:32px}
+
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+
+/* notes */
+.note{border-left:3px solid var(--hot);padding-left:18px;margin-bottom:28px}
+.note h3{margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px;font-size:14px}
+.flow span{padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.flow i{font-style:normal;color:var(--hot)}
+
+.contact{background:var(--board);color:#e4f3f8}
+.contact .mute{color:#9dbcc8}
+.contact .btn{border-color:#e4f3f8;color:#e4f3f8}
+.contact .btn.pri{background:#e4f3f8;color:#06222e}
+.copied{font-size:14px;margin-left:8px;color:var(--hot)}
+footer{padding:20px max(5vw,16px);font-size:13px;color:#9dbcc8;background:var(--board);border-top:1px solid #1d4a5c}
+
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}nav .mark{display:none}nav .scroll{margin-left:0}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="mark" href="#top">Andy Lee</a>
+  <div class="scroll">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#notes">Tech notes</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Kyung Jun (Andy) Lee</h1>
+    <p class="role">Senior embedded firmware &amp; software engineer — secure devices, payment terminals and transit systems.</p>
+    <ul class="facts">
+      <li>23+ years at Samsung SDS and Motorola Smartcard Solutions</li>
+      <li>C/C++ on ARM Cortex, RTOS and embedded Linux</li>
+      <li>Family in downtown Toronto · Open Work Permit, no sponsorship required</li>
+    </ul>
+    <div class="cta">
+      <a class="btn pri" href="mailto:r50632@gmail.com">r50632@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/andy-lee-86806713a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/andylifeLee" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="fig" role="img" aria-label="A microcontroller on a circuit board with traces running to four domains: IoT security, payment terminals, fare collection and e-passport gates">
+    <svg viewBox="0 0 460 400" id="board"></svg>
+  </div>
+</div></header>
+
+<section class="band" style="padding-block:0"><div class="wrap stats">
+  <div><b>23+</b><span>years in embedded systems</span></div>
+  <div><b>30+</b><span>projects in energy, manufacturing, transit and public sector</span></div>
+  <div><b>8</b><span>payment &amp; NFC certifications driven</span></div>
+  <div><b>200,000</b><span>smart meters in scope for KEPCO IoT security</span></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <h2>About</h2>
+    <p>I build the firmware and device software that has to work every time: fare gates that move millions of riders, payment readers that pass EMV and PCI-PTS labs, and IoT devices that must resist tampering in the field.</p>
+    <p>Over 21 years at Samsung SDS I moved between hands-on engineering and project leadership — designing security architectures and key management, porting kernels and writing drivers, then leading installation, testing and commissioning on site in China, India, Malaysia and Korea. Most recently, in the OT Security Group, I analysed vulnerabilities for industrial sites such as KEPCO and POSCO and served as a technical advisor on KISA's IoT security guidelines. I also have one patent application filed in Korea.</p>
+    <p>I lived in Toronto with my family for about two and a half years; they remain in downtown Toronto, and I hold a Canadian Open Work Permit. I'm looking for senior embedded, firmware or device-software roles in the Greater Toronto Area.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:12px">What I bring</h3>
+    <ul style="margin:0;padding-left:18px">
+      <li>LWM2M client agent design, X.509 / PKI device authentication, secure boot and FOTA with delta firmware</li>
+      <li>OT / ICS security: vulnerability analysis and security architecture for industrial sites</li>
+      <li>Payment terminal certification: EMV L1/L2, PayPass, PayWave, PCI-PTS v3.0, NFC</li>
+      <li>AFC security architecture, key management systems and key card issuing</li>
+      <li>Board bring-up: hardware initialization, kernel porting, smart card modules</li>
+      <li>SPI, I2C, UART, CAN; TCP/UDP middleware for industrial control</li>
+      <li>Team leadership up to 18 engineers, with clients, labs, banks and vendors across Asia</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li><div class="yr">2002 – 2023</div><div><h3>Samsung SDS Co., Ltd.</h3><p class="mute" style="margin:4px 0 8px">Senior Software Engineer (OT Security Group) · Project Leader · Project Manager</p><p>30+ projects, including IoT device security for KEPCO, industrial facility control for Samsung Electronics, open-payment smart card readers, the Incheon Airport e-passport immigration system, and automatic fare collection for metro and bus networks in China, India and Malaysia.</p></div></li>
+    <li><div class="yr">2000 – 2002</div><div><h3>Motorola Smartcard Solutions Korea</h3><p class="mute" style="margin:4px 0 8px">Software Engineer</p><p>Ported embedded hardware initialization and built card terminal applications and card issuing systems for bus AFC in Seoul, Gyeonggi and Incheon, and in Nanjing, Lanzhou and Rizhao.</p></div></li>
+    <li><div class="yr">1996</div><div><h3>Dong Seoul University</h3><p class="mute" style="margin:4px 0 0">Digital Electronics</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+  <div class="grid" id="plist"></div>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap">
+  <h2>Technical skills</h2>
+  <div class="grid" id="slist" style="margin-bottom:32px"></div>
+  <h3 style="margin-bottom:14px">Certifications delivered on payment readers</h3>
+  <table class="stack">
+    <thead><tr><th>Standard</th><th>Scope</th><th>Lab / scheme</th><th>Country</th></tr></thead>
+    <tbody id="certs"></tbody>
+  </table>
+</div></section>
+
+<section class="band" id="notes" style="padding-top:0"><div class="wrap">
+  <h2>Tech notes</h2>
+  <p class="mute" style="margin-bottom:28px">Short write-ups of systems I designed and the problems they solve.</p>
+  <div class="two">
+    <div>
+      <article class="note">
+        <h3>Secure FOTA for deployed IoT devices</h3>
+        <div class="flow"><span>New firmware</span><i>→</i><span>Delta generator</span><i>→</i><span>LWM2M server</span><i>→</i><span>Client agent</span><i>→</i><span>Verified update</span></div>
+        <p>For KEPCO's smart meters, LTE modems and DCUs, a binary-differencing delta generator builds patch files about 75% smaller than full images, sized for Linux devices with 8 MB of RAM. The LWM2M client agent (Eclipse wakaama on CoAP, with leshan customised on the server side) receives them over DTLS, with each device authenticated by an RSA-2048 X.509 certificate and revoked through a CRL when needed.</p><p>On the device, secure boot and a TPM check integrity, AES-256 protects data, and the update protocol rolls back or resumes after an interrupted transfer — so a failed update never bricks a meter in the field.</p>
+      </article>
+      <article class="note">
+        <h3>Getting a payment reader certified</h3>
+        <div class="flow"><span>PCI-PTS</span><i>→</i><span>EMV L1</span><i>→</i><span>EMV L2</span><i>→</i><span>Card schemes</span><i>→</i><span>NFC</span></div>
+        <p>An open-payment reader for subway, bus, taxi and retail had to accept transit cards, credit cards and NFC mobile payments in one concurrent model. I managed the path through physical-security (PCI-PTS v3.0), EMV contact and contactless levels, then each scheme's own lab — Mastercard, Visa, JCB, Discover and Amex — while coordinating with ICICI Bank and First Data in Delhi.</p>
+      </article>
+    </div>
+    <div>
+      <article class="note">
+        <h3>Security and keys in fare collection</h3>
+        <div class="flow"><span>Key management</span><i>→</i><span>Key card issuing</span><i>→</i><span>SAM in device</span><i>→</i><span>Card transaction</span></div>
+        <p>AFC fare value lives on contactless cards and tokens, so the device and the keys are the security boundary. My work covered the security architecture, the key management system, the software that issues key cards to gates and vending machines, and the smart card modules inside them — in Guangzhou, Beijing, Delhi, Bangalore and Hyderabad.</p>
+      </article>
+      <article class="note">
+        <h3>PLC to server: facility control middleware</h3>
+        <div class="flow"><span>Omron PLC</span><i>→ UDP →</i><span>I/O server</span><i>→ TCP →</i><span>AP server</span></div>
+        <p>For Samsung Electronics' Gas &amp; Chemical System, a background middleware collects facility state from PLCs over UDP, passes it through IPC, and forwards it to the application server over TCP — designed to run unattended in a production fab. A separate daemon watches for hazardous gas leaks and triggers automatic shut-off, with response times under 200 ms on the network path.</p>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div>
+    <h2>Let's talk</h2>
+    <p class="mute">Open to senior embedded, firmware and device-software roles in Toronto and the GTA. Authorized to work in Canada — no visa sponsorship needed.</p>
+  </div>
+  <div>
+    <p style="margin-bottom:6px">Email: <b>r50632@gmail.com</b> <button class="btn" id="copy" style="min-height:36px;padding:0 12px;background:none;font:inherit;font-size:14px;cursor:pointer;margin-left:6px">Copy</button><span class="copied" id="cmsg" aria-live="polite"></span></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/andy-lee-86806713a/" target="_blank" rel="noopener">linkedin.com/in/andy-lee-86806713a</a></p>
+    <p>GitHub: <a href="https://github.com/andylifeLee" target="_blank" rel="noopener">github.com/andylifeLee</a></p>
+    <div class="cta"><a class="btn pri" href="mailto:r50632@gmail.com">Send an email</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Kyung Jun (Andy) Lee · Toronto, Ontario</div></footer>
+
+<script>
+{
+const P=[
+ {t:"IoT device security for KEPCO",y:"2021 – 2023",r:"Sr. Software Engineer",c:"IoT",
+  s:"Key technologies to apply KISA's IoT security framework to KEPCO's deployed smart meters, LTE modems and DCUs.",
+  b:["Scope: ~200,000 smart meters, 5,000 DCUs, 3,000 LTE modems","LWM2M client agent on CoAP (wakaama), Java leshan server integration","X.509 / RSA-2048 device certificates, CA operation and CRL management","Secure boot, TPM-backed integrity and AES-256 data protection","Delta firmware generator (binary diff): update files about 75% smaller"]},
+ {t:"Samsung Electronics GCS facility control",y:"2019 – 2020",r:"Project Leader · Sr. Engineer",c:"Industrial",
+  s:"Facility control software for hazardous gas and chemical supply at Samsung Electronics' Hwaseong semiconductor fab.",
+  b:["Led a 15-person team: requirements, design, schedule and QA","TCP/UDP real-time middleware with responses under 200 ms","C/C++ daemon for gas-leak detection and automatic shut-off","API and data sync between the new GCS and the existing MES"]},
+ {t:"Open-payment smart card reader",y:"2012 – 2015",r:"Project Manager",c:"Payment",
+  s:"One reader for subway, bus, taxi and retail accepting transit cards, credit cards and NFC mobile payments.",
+  b:["EMV L1/L2, PCI-PTS v3.0 and NFC certification","ISO/IEC 14443; MIFARE, FeliCa and CIPURSE card platforms","Payment approval within 1.2 seconds","Interfaces with ICICI Bank and First Data, Delhi"]},
+ {t:"AFC in New Delhi, Bangalore, Hyderabad",y:"2008 – 2018",r:"Project Leader · Sr. Engineer",c:"Transit",
+  s:"Full contactless smart IC card fare collection for Delhi Metro and follow-on systems in Bangalore and Hyderabad.",
+  b:["Security architecture and key management system","Key card issuing software and smart card modules","Firmware, hardware init and standardized kernel","Interfaces with banks, card terminal vendors and CCHS"],
+  d:[["Hyderabad AFC","2017 – 2018","Project Leader"],["Bangalore AFC","2009 – 2016","Sr. Software Engineer"],["New Delhi Phase 2 AFC","2008 – 2010","Sr. Software Engineer"]]},
+ {t:"AFC in Guangzhou, Beijing, Tianjin, Wuhan",y:"2002 – 2012",r:"Project Leader · Sr. Engineer",c:"Transit",
+  s:"Among the world's first full-contactless metro systems with recyclable single-journey tokens and cards; Beijing Line 10 opened before the 2008 Olympics.",
+  b:["Server and device application architecture","Ticket checking machine firmware","Token handling / MTP interface library on Linux","Key management and key card issuing"],
+  d:[["Guangzhou Line 2 S/W upgrade","2011 – 2012","Sr. Software Engineer"],["Beijing Line 4","2007 – 2009","Project Leader"],["Beijing Line 10","2006 – 2008","Project Leader"],["Tianjin Line 1","2004 – 2006","Sr. Software Engineer"],["Wuhan Light Rail Line 1","2004 – 2005","Sr. Software Engineer"],["Guangzhou Line 3","2004 – 2005","Software Engineer"],["Guangzhou Lines 1 & 2","2002 – 2006","Software Engineer"]]},
+ {t:"KTMB AFC, Kuala Lumpur",y:"2011 – 2013",r:"Engineer",c:"Transit",
+  s:"Upgrade of KTM Berhad's magnetic-stripe ticketing to RF tickets, delivered in a Malaysian consortium.",
+  b:["Hardware, firmware and software for the card issuing machine","RF card reader development"]},
+ {t:"Incheon Airport new immigration system",y:"2008",r:"Project Leader · Engineer",c:"Identity",
+  s:"Pilot e-passport immigration with 20 automatic immigration gates and 6 automatic boarding gates, using biometrics.",
+  b:["Led an 8-person development team","Face and fingerprint biometric pilot integration","Firmware and software for e-passport handling","Borland C++ Builder management GUI","Installation, testing and commissioning","Interfaces with immigration and airline systems"]},
+ {t:"Bus AFC, Seoul region and China",y:"2000 – 2002",r:"Software Engineer · Motorola",c:"Transit",
+  s:"Contactless smart card fare collection on about 15,000 buses and 3,000 reload terminals in Korea, plus Nanjing and Rizhao.",
+  b:["Firmware and low-level modules for reload terminals","Bus AFC security modules","Software verification and reliability testing"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const cats=["All",...new Set(P.map(p=>p.c))];
+const fEl=document.getElementById("filters"),pEl=document.getElementById("plist");
+let cur="All";
+const render=()=>{
+  fEl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  pEl.innerHTML=P.filter(p=>cur==="All"||p.c===cur).map(p=>`<article class="card proj"><h3>${esc(p.t)}</h3><div class="meta">${esc(p.y)} · ${esc(p.r)}</div><p style="font-size:15px">${esc(p.s)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${p.d?`<details><summary>${p.d.length} sub-projects</summary><table style="margin-top:8px;font-size:14px"><tbody>${p.d.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></details>`:""}</article>`).join("");
+};
+fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;render();});
+render();
+
+const S=[
+ ["Languages",["C","C++","C#","Python","Java (leshan)","ARM assembly"]],
+ ["MCUs & SoCs",["ARM Cortex-M4/M7","STM32F3/F4","NXP","AM335x","Samsung S5PV210 (Cortex-A8)","ARM7TDMI / ARM920T","XScale PXA255/272","8051, Atmel AVR128","i188, i386EX"]],
+ ["OS & RTOS",["Embedded Linux (kernel porting)","FreeRTOS","pSOS","Windows CE 6.0","Embedded Windows XP"]],
+ ["Protocols",["SPI","I2C","UART","CAN","TCP/IP","UDP","LWM2M","CoAP","DTLS","TLS 1.3"]],
+ ["Security",["X.509 / PKI","RSA-2048","AES-256","Secure boot","TPM","CRL / CA operation","IEC 62443 (OT)"]],
+ ["Smart card & NFC",["ISO 14443","ISO 15693","ISO 18092","Contact / contactless modules","MIFARE","FeliCa","CIPURSE","SAM & key management","Bootloaders, RF module firmware"]],
+ ["Tools",["IAR Embedded Workbench","Visual Studio","Eclipse","KDevelop","Platform Builder","GNU toolchain"]]
+];
+document.getElementById("slist").innerHTML=S.map(s=>`<div class="card"><h3>${esc(s[0])}</h3><div class="tags">${s[1].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("");
+
+const C=[["PCI PTS v3.0","Terminal physical & logical security","Witham (UL)","Australia"],["EMV Level 1/2","Contact & contactless","Movon / Cetecom","Korea"],["J/Smart","JCB contactless","JCB","Japan"],["PayPass","Mastercard contactless","Cetecom","Germany"],["payWave","Visa contactless","TÜV","Japan"],["Discover D-PAS / Zip","Discover contactless","FIME","Canada"],["ExpressPay","Amex contactless","FIME","Canada"],["NFC","ISO 18092, 14443, 15693","KTC","Korea"]];
+document.getElementById("certs").innerHTML=C.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+
+/* board picture */
+const svg=document.getElementById("board");
+const nodes=[[70,70,"IoT security"],[390,70,"Payment terminals"],[70,330,"Fare collection"],[390,330,"e-Passport gates"]];
+const cx=230,cy=200;
+let pins="";for(let i=0;i<8;i++){const o=-63+i*18;pins+=`<rect x="${cx+o}" y="${cy-92}" width="8" height="16" rx="1" fill="var(--trace)"/><rect x="${cx+o}" y="${cy+76}" width="8" height="16" rx="1" fill="var(--trace)"/><rect x="${cx-92}" y="${cy+o}" width="16" height="8" rx="1" fill="var(--trace)"/><rect x="${cx+76}" y="${cy+o}" width="16" height="8" rx="1" fill="var(--trace)"/>`}
+const path=([x,y])=>{const sx=x<cx?cx-84:cx+84,sy=y<cy?cy-50:cy+50;const mx=x<cx?x+40:x-40;return `M${sx} ${sy} H${mx} L${x} ${y<cy?y+22:y-22} V${y}`};
+svg.innerHTML=`
+<rect x="10" y="10" width="440" height="380" rx="22" fill="var(--board)"/>
+<g opacity=".18" stroke="var(--trace)">${Array.from({length:9},(_,i)=>`<line x1="${30+i*50}" y1="24" x2="${30+i*50}" y2="376"/>`).join("")}</g>
+${nodes.map(n=>`<path d="${path(n)}" fill="none" stroke="var(--trace)" stroke-width="3" stroke-linejoin="round"/><path class="pulse" d="${path(n)}" fill="none" stroke="#ff2e7e" stroke-width="3" stroke-linecap="round"/>`).join("")}
+${pins}
+<rect x="${cx-78}" y="${cy-78}" width="156" height="156" rx="12" fill="#0a1a22"/>
+<rect x="${cx-78}" y="${cy-78}" width="156" height="156" rx="12" fill="none" stroke="#2a5466" stroke-width="2"/>
+<rect x="${cx-58}" y="${cy-58}" width="116" height="116" rx="6" fill="url(#die)"/>
+<circle cx="${cx-62}" cy="${cy-62}" r="5" fill="#2a5466"/>
+<text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-weight="700" font-size="22" fill="#e4f3f8">AL-2000</text>
+<text x="${cx}" y="${cy+18}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9dbcc8">23 yrs in service</text>
+${nodes.map(([x,y,l])=>`<circle cx="${x}" cy="${y}" r="13" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><circle cx="${x}" cy="${y}" r="5" fill="#ff2e7e"/><text x="${x}" y="${y<cy?y-24:y+36}" text-anchor="${x<cx?"start":"end"}" dx="${x<cx?-18:18}" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="15" fill="#e4f3f8">${l}</text>`).join("")}
+<defs><linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16394a"/><stop offset="1" stop-color="#0c2531"/></linearGradient></defs>`;
+
+document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText("r50632@gmail.com");m.textContent="Copied"}catch(e){m.textContent="Select the address to copy"}});
+}
+</script>
+</body>
+</html>
