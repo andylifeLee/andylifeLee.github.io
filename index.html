@@ -105,6 +105,12 @@ tr:last-child td{border-bottom:0}
 .contact .mute{color:#9dbcc8}
 .contact .btn{border-color:#e4f3f8;color:#e4f3f8}
 .contact .btn.pri{background:#e4f3f8;color:#06222e}
+.mail{position:relative}
+.mail summary{list-style:none;cursor:pointer}.mail summary::-webkit-details-marker{display:none}
+.mail summary::after{content:"";margin-left:10px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
+.menu{position:absolute;z-index:6;top:calc(100% + 6px);left:0;min-width:240px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(6,34,46,.18);display:grid}
+.menu a,.menu button{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font:inherit;font-size:15px;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer}
+.menu a:hover,.menu button:hover,.menu a:focus-visible,.menu button:focus-visible{background:var(--bg)}
 .copied{font-size:14px;margin-left:8px;color:var(--hot)}
 footer{padding:20px max(5vw,16px);font-size:13px;color:#9dbcc8;background:var(--board);border-top:1px solid #1d4a5c}
 
@@ -133,7 +139,15 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <li>Family in downtown Toronto · Open Work Permit, no sponsorship required</li>
     </ul>
     <div class="cta">
-      <a class="btn pri" href="mailto:r50632@gmail.com">r50632@gmail.com</a>
+      <details class="mail">
+        <summary class="btn pri">Email me</summary>
+        <div class="menu">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=r50632@gmail.com&amp;su=Job%20opportunity%20for%20Andy%20Lee" target="_blank" rel="noopener">Gmail</a>
+          <a href="https://outlook.office.com/mail/deeplink/compose?to=r50632@gmail.com&amp;subject=Job%20opportunity%20for%20Andy%20Lee" target="_blank" rel="noopener">Outlook</a>
+          <a href="mailto:r50632@gmail.com?subject=Job%20opportunity%20for%20Andy%20Lee">Mail app</a>
+          <button type="button" class="cp">Copy r50632@gmail.com</button>
+        </div>
+      </details>
       <a class="btn" href="https://www.linkedin.com/in/andy-lee-86806713a/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/andylifeLee" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -233,10 +247,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="mute">Open to senior embedded, firmware and device-software roles in Toronto and the GTA. Authorized to work in Canada — no visa sponsorship needed.</p>
   </div>
   <div>
-    <p style="margin-bottom:6px">Email: <b>r50632@gmail.com</b> <button class="btn" id="copy" style="min-height:36px;padding:0 12px;background:none;font:inherit;font-size:14px;cursor:pointer;margin-left:6px">Copy</button><span class="copied" id="cmsg" aria-live="polite"></span></p>
+    <p style="margin-bottom:6px">Email: <b>r50632@gmail.com</b> <button class="btn cp" id="copy" style="min-height:36px;padding:0 12px;background:none;font:inherit;font-size:14px;cursor:pointer;margin-left:6px">Copy</button><span class="copied" id="cmsg" aria-live="polite"></span></p>
     <p>LinkedIn: <a href="https://www.linkedin.com/in/andy-lee-86806713a/" target="_blank" rel="noopener">linkedin.com/in/andy-lee-86806713a</a></p>
     <p>GitHub: <a href="https://github.com/andylifeLee" target="_blank" rel="noopener">github.com/andylifeLee</a></p>
-    <div class="cta"><a class="btn pri" href="mailto:r50632@gmail.com">Send an email</a></div>
+    <div class="cta"><a class="btn pri" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=r50632@gmail.com&amp;su=Job%20opportunity%20for%20Andy%20Lee" target="_blank" rel="noopener">Send via Gmail</a><a class="btn" href="https://outlook.office.com/mail/deeplink/compose?to=r50632@gmail.com&amp;subject=Job%20opportunity%20for%20Andy%20Lee" target="_blank" rel="noopener">Outlook</a><a class="btn" href="mailto:r50632@gmail.com?subject=Job%20opportunity%20for%20Andy%20Lee">Mail app</a></div>
   </div>
 </div></section>
 <footer><div class="wrap">© 2026 Kyung Jun (Andy) Lee · Toronto, Ontario</div></footer>
@@ -316,7 +330,12 @@ ${pins}
 ${nodes.map(([x,y,l])=>`<circle cx="${x}" cy="${y}" r="13" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><circle cx="${x}" cy="${y}" r="5" fill="#ff2e7e"/><text x="${x}" y="${y<cy?y-24:y+36}" text-anchor="${x<cx?"start":"end"}" dx="${x<cx?-18:18}" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="15" fill="#e4f3f8">${l}</text>`).join("")}
 <defs><linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16394a"/><stop offset="1" stop-color="#0c2531"/></linearGradient></defs>`;
 
-document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText("r50632@gmail.com");m.textContent="Copied"}catch(e){m.textContent="Select the address to copy"}});
+const cmsg=document.getElementById("cmsg");
+for(const b of document.querySelectorAll(".cp"))b.addEventListener("click",async()=>{let ok=true;try{await navigator.clipboard.writeText("r50632@gmail.com")}catch(e){ok=false}
+  if(b.id==="copy"){cmsg.textContent=ok?"Copied":"Select the address to copy"}else{b.textContent=ok?"Copied!":"r50632@gmail.com";setTimeout(()=>b.textContent="Copy r50632@gmail.com",1800)}});
+const md=document.querySelector(".mail");
+document.addEventListener("click",e=>{if(md.open&&!md.contains(e.target))md.open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")md.open=false});
 }
 </script>
 </body>
